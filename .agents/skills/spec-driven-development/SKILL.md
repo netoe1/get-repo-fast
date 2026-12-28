@@ -37,7 +37,7 @@ Metodologia oficial do projeto: toda alteração de comportamento nasce, é exec
   - Política Anti-Invenção: dados ausentes renderizados literalmente como `não disponível no HTML` (`CON-05`).
 
 ### 4. Verify (Validar aderência e encerrar)
-- Adicionar/atualizar os testes offline e fixtures HTML/raw dos `TC-XX` impactados e executar `pipenv run pytest` (sem dependência de rede).
+- Adicionar/atualizar os testes offline e fixtures HTML/raw dos `TC-XX` impactados e executar `pipenv run ruff check .` e `pipenv run pytest` (sem dependência de rede).
 - Conferir cada Critério de Aceitação (`CA-01`..`CA-09`) e a Definição de Pronto (DoD) da `TASK-XX` em [../../../.specs/05-implementation-tasks.md](../../../.specs/05-implementation-tasks.md).
 - Em alterações de documentação/specs, validar links relativos, fechamento de blocos de código cercados e grafia exata de `não disponível no HTML`.
 - Encerrar aplicando [../git/SKILL.md](../git/SKILL.md): commits sequenciais no padrão Conventional Commits + `git push`.

@@ -19,7 +19,7 @@ Diretrizes práticas para implementar o projeto em Python mantendo simplicidade,
    - Preferir biblioteca padrão sempre que suficiente (`argparse`, `pathlib`, `dataclasses`, `logging`, `tempfile`, `os.replace`).
 
 2. **HTTP Estritamente Síncrono (`CON-01`, `CON-02`, `CON-04`):**
-   - Utilizar cliente HTTP síncrono (`httpx.Client` ou `requests.Session` — confirmar escolha na Rodada 2).
+   - Utilizar `httpx` em modo estritamente síncrono (`httpx.Client`).
    - **Proibido** usar `asyncio`, `aiohttp`, `httpx.AsyncClient`, `ThreadPoolExecutor` ou `ProcessPoolExecutor` para disparar requisições HTTP.
    - Suportar apenas `GET` com timeout explícito, `User-Agent` honesto, *politeness delay* entre requisições reais e retry simples para HTTP `429`/`5xx`/timeout.
 
@@ -36,11 +36,11 @@ Diretrizes práticas para implementar o projeto em Python mantendo simplicidade,
 
 5. **Testes Offline com `pytest`:**
    - Manter fixtures HTML/raw locais em diretório de testes.
-   - Injetar transporte HTTP mock/stub local nos testes — zero dependência de internet.
+   - Injetar transporte HTTP offline via `httpx.MockTransport` nos testes — zero dependência de internet.
    - Cobrir `TC-01`..`TC-16` de [../../../.specs/04-test-plan.md](../../../.specs/04-test-plan.md).
 
 ## Checklist de Verificação
 
 1. Rodar `pipenv run pytest` e garantir 100% dos testes passando offline.
 2. Conferir ausência de `api.github.com`, `/graphql`, tokens e bibliotecas headless ou de concorrência HTTP no código, em `Pipfile` e em `pyproject.toml`.
-3. Se `ruff` estiver configurado no projeto, executar verificação de lint/formatação antes do commit.
+3. Rodar `pipenv run ruff check .` e `pipenv run ruff format --check .` antes do commit.

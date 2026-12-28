@@ -14,7 +14,7 @@ Boas práticas para manter CI, Issues, Pull Requests, tags e releases do `get-re
 ## Diretrizes
 
 1. **GitHub Actions (CI):**
-   - Configurar workflows em `.github/workflows/` para instalar dependências via `pipenv install --dev --deploy` (ou `--ignore-pipfile` quando aplicável) e rodar `pipenv run pytest` (e lint, quando definido) em Python 3.11+.
+   - Configurar workflows em `.github/workflows/` para instalar dependências via `pipenv install --dev --deploy` (ou `--ignore-pipfile` quando aplicável) e rodar `pipenv run ruff check .`, `pipenv run ruff format --check .` e `pipenv run pytest` em Python 3.11+.
    - A suíte automatizada **deve** rodar 100% offline usando fixtures locais e HTTP mock — sem acesso externo ao GitHub e sem secrets/tokens.
    - Utilizar permissões mínimas no workflow (`permissions: contents: read`).
 

@@ -17,14 +17,15 @@ Procedimento obrigatório para versionar alterações no `get-repo-fast`.
    - **Nunca** versionar arquivos gerados localmente ou sensíveis: `cache/`, `.venv/` (inclusive se usar `PIPENV_VENV_IN_PROJECT=1`), `__pycache__/`, `.pytest_cache/`, `dist/`, `*.egg-info/`, `.env` ou saídas temporárias.
 
 2. **Validar antes de commitar:**
-   - Garantir que os testes (`pipenv run pytest`) e checagens aplicáveis ao tipo de alteração passaram antes de criar os commits.
+   - Garantir que `pipenv run ruff check .` e `pipenv run pytest` (e demais checagens aplicáveis ao tipo de alteração) passaram antes de criar os commits.
 
 3. **Dividir em commits sequenciais e atômicos:**
    - Cada commit deve representar **uma única unidade lógica** em ordem de dependência (ex.: configuração antes de código, módulos antes de integração, testes junto ou logo após o módulo, docs separadas quando independentes).
    - Evitar commits gigantes misturando código, refatoração e documentação não relacionada.
 
-4. **Usar Conventional Commits:**
-   Formato:
+4. **Usar Conventional Commits (em inglês, direto na `main`):**
+   - Na v1, o fluxo enxuto opera direto na branch `main`.
+   - Formato das mensagens (sempre em **inglês**):
    ```text
    <tipo>(<escopo opcional>): <descrição imperativa curta>
    ```
