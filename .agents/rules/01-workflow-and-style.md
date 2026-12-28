@@ -10,7 +10,7 @@ description: Regras de stack Python, estilo de código, testes, Git (commits seq
 ## 1. Stack e Ferramentas
 
 - **Linguagem / runtime:** Python 3.11+ (ambiente atual: Python 3.14), empacotável via `pyproject.toml` com entry point CLI `get-repo-fast`.
-- **Gerenciador de dependências:** `venv` + `pip` com `pyproject.toml` (`[A CONFIRMAR — Rodada 2: pip/venv vs. uv]`).
+- **Gerenciador de dependências e ambiente:** `pipenv` (`Pipfile` + `Pipfile.lock`), mantendo `pyproject.toml` para empacotamento e entry point CLI `get-repo-fast`.
 - **Cliente HTTP síncrono:** `httpx` em modo estritamente síncrono (`httpx.Client`) ou `requests`, respeitando `CON-01`..`CON-04` (`[A CONFIRMAR — Rodada 2]`).
 - **Parser HTML minimalista:** `beautifulsoup4` com `html.parser` nativo (zero browser headless — `CON-03`).
 - **Framework / runner de testes:** `pytest` (suíte 100% offline cobrindo `TC-01`..`TC-16`).
@@ -24,7 +24,7 @@ description: Regras de stack Python, estilo de código, testes, Git (commits seq
 
 ## 3. Testes e Qualidade
 
-- Executar `pytest` (suíte offline `TC-01`..`TC-16`) antes de concluir qualquer tarefa de código.
+- Executar `pipenv run pytest` (suíte offline `TC-01`..`TC-16`) antes de concluir qualquer tarefa de código.
 - Manter fixtures HTML/raw locais no diretório de testes; nenhum teste automatizado pode depender de acesso à rede.
 - Verificar aderência às restrições `CON-01`..`CON-05` (zero `api.github.com`/GraphQL, zero headless, concorrência = 1, literal `não disponível no HTML`).
 

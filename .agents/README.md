@@ -18,7 +18,7 @@ Esta pasta segue a estrutura padrão de descoberta do workspace (`.agents/`) par
     ├── implement-spec-task/
     │   └── SKILL.md                       # Fluxo para implementar TASK-01..TASK-09
     ├── python/
-    │   └── SKILL.md                       # Convenções Python, HTTP síncrono, parsing e pytest
+    │   └── SKILL.md                       # Convenções Python, pipenv, HTTP síncrono, parsing e pytest
     └── spec-driven-development/
         └── SKILL.md                       # Ciclo Spec -> Plan -> Implement -> Verify
 ```
@@ -40,6 +40,6 @@ Esta pasta segue a estrutura padrão de descoberta do workspace (`.agents/`) par
 
 ## Pendências para a Rodada 2
 
-1. **Tooling Python:** `pip` + `venv` vs. `uv`, `httpx` síncrono vs. `requests`, e uso de `ruff`.
+1. **Tooling Python:** `httpx` síncrono vs. `requests`, e uso de `ruff`.
 2. **Detalhes de Git:** idioma das mensagens de commit (inglês vs. pt-BR) e estratégia de branches (direto na `main` vs. feature branches).
 3. **Organização:** manter `implement-spec-task` separada ou mesclar em `spec-driven-development`; avaliar criação de `AGENTS.md` curto na raiz.
