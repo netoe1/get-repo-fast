@@ -5,8 +5,6 @@ description: Regras unificadas do get-repo-fast v1 (specs, restrições CON-01..
 
 # Regras do Projeto (`get-repo-fast` v1)
 
-> Itens marcados como `[A CONFIRMAR]` ainda podem ser ajustados na conversa.
-
 ## 1. Fonte da Verdade (`.specs/`)
 
 Antes de implementar, refatorar ou alterar comportamento, consulte as especificações em `.specs/` (não contradiga nem relaxe nenhuma regra sem aprovação explícita do usuário):
@@ -30,17 +28,17 @@ Antes de implementar, refatorar ou alterar comportamento, consulte as especifica
 
 - **Runtime e empacotamento:** Python 3.11+ (ambiente atual: Python 3.14), empacotável via `pyproject.toml` com entry point CLI `get-repo-fast`.
 - **Ambiente e dependências:** `pipenv` (`Pipfile` + `Pipfile.lock`).
-- **Cliente HTTP síncrono:** `httpx` em modo estritamente síncrono (`httpx.Client`) ou `requests`, respeitando `CON-01`..`CON-04` (`[A CONFIRMAR]`).
+- **Cliente HTTP síncrono:** `httpx` em modo estritamente síncrono (`httpx.Client`, com `httpx.MockTransport` para testes offline), respeitando `CON-01`..`CON-04`.
 - **Parser HTML minimalista:** `beautifulsoup4` com `html.parser` nativo (zero browser headless).
-- **Estilo:** PEP 8, type hints obrigatórios nas assinaturas públicas, módulos coesos alinhados a `.specs/02-architecture.md` e logs exclusivamente em `stderr` (`INFO`, `WARN`, `ERROR`). Linter/formatador: `ruff` (`[A CONFIRMAR]`).
+- **Estilo e lint:** PEP 8, type hints obrigatórios nas assinaturas públicas, módulos coesos alinhados a `.specs/02-architecture.md`, logs exclusivamente em `stderr` (`INFO`, `WARN`, `ERROR`) e lint/formatação com `ruff` (`pipenv run ruff check .` e `pipenv run ruff format --check .`).
 - **Testes:** `pipenv run pytest` cobrindo `TC-01`..`TC-16` com fixtures HTML/raw locais (100% offline, zero acesso à rede).
 
 ## 4. Git e Autonomia
 
 - **Commits sequenciais e atômicos:** uma unidade lógica por commit em ordem de dependência, no padrão Conventional Commits (`<tipo>(<escopo opcional>): <descrição imperativa curta>` — tipos: `feat`, `fix`, `docs`, `refactor`, `test`, `chore`, `style`, `ci`, `build`).
 - **Push obrigatório:** após concluir e validar a sequência de commits, executar `git push` e confirmar sincronização.
-- **Idioma dos commits:** inglês por padrão (`[A CONFIRMAR: inglês vs. pt-BR]`).
-- **Branches:** `main` (`[A CONFIRMAR: direto na main vs. feature branches]`).
+- **Idioma dos commits:** inglês (Conventional Commits).
+- **Branches:** direto na `main` (fluxo enxuto para a v1).
 - **Comunicação e autonomia:** responder e documentar em pt-BR; executar direto dentro do escopo acordado e parar para perguntar antes de alterar `.specs/` ou qualquer decisão que possa violar `CON-01`..`CON-05`. Resumos finais concisos listando arquivos alterados, testes executados e commits/push.
 
 ## 5. Skills Disponíveis
