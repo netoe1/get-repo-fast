@@ -83,6 +83,23 @@ get-repo-fast <usuario> [opções]
 
 ---
 
+## Stack e Guia de Tecnologias
+
+A v1 será implementada em **Python 3.11+** com foco em simplicidade, empacotamento limpo e zero navegador headless:
+
+| Ferramenta | Papel na v1 |
+| :--- | :--- |
+| **`pipenv`** (`Pipfile` + `Pipfile.lock`) | Gerenciamento de ambiente virtual e dependências |
+| **`pyproject.toml`** | Empacotamento PEP 621 e entry point CLI `get-repo-fast` |
+| **`httpx` (síncrono)** | Requisições `GET` sequenciais (`httpx.Client`) e testes offline (`MockTransport`) |
+| **`beautifulsoup4` (`html.parser`)** | Parsing minimalista do HTML público |
+| **`pytest`** | Suíte de testes offline (`TC-01`..`TC-16`) |
+| **`ruff`** | Lint e formatação de código |
+
+> Novo em alguma dessas ferramentas ou conceitos? Consulte o guia didático em **[`docs/tech-stack.md`](docs/tech-stack.md)** — ele explica o que é cada biblioteca, por que foi escolhida e como funciona na prática.
+
+---
+
 ## Especificações e Documentação (`.specs/`)
 
 | Documento | Conteúdo |
@@ -100,6 +117,6 @@ get-repo-fast <usuario> [opções]
 
 A implementação segue o plano em [`.specs/05-implementation-tasks.md`](.specs/05-implementation-tasks.md):
 
-1. **`TASK-01`:** definir a stack/linguagem e estruturar o projeto (sem SDK de API GitHub nem browser headless).
+1. **`TASK-01`:** inicializar o projeto Python já definido (`pipenv`, `pyproject.toml`, `httpx`, `beautifulsoup4`, `pytest` e `ruff`) sem SDK de API GitHub nem browser headless.
 2. **`TASK-02` a `TASK-08`:** implementar CLI/logger, cliente HTTP sequencial, cache em disco, parser de descoberta, parser de repositório, processador de README e renderizador Markdown com escrita atômica.
 3. **`TASK-09`:** validar a suíte automatizada offline (`TC-01`..`TC-16`) cobrindo conformidade de formato, ausência de API oficial e `concorrência = 1`.
