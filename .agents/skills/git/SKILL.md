@@ -13,10 +13,11 @@ Procedimento obrigatório para versionar alterações no `get-repo-fast`.
 
 1. **Inspecionar antes de preparar:**
    - Executar `git status --short` e `git diff` (ou `git diff --staged`).
-   - **Nunca** versionar arquivos gerados localmente ou sensíveis: `cache/`, `.venv/`, `__pycache__/`, `.pytest_cache/`, `dist/`, `*.egg-info/`, `.env` ou saídas temporárias.
+   - **Versionar** `Pipfile` e `Pipfile.lock` para garantir reprodutibilidade do ambiente `pipenv`.
+   - **Nunca** versionar arquivos gerados localmente ou sensíveis: `cache/`, `.venv/` (inclusive se usar `PIPENV_VENV_IN_PROJECT=1`), `__pycache__/`, `.pytest_cache/`, `dist/`, `*.egg-info/`, `.env` ou saídas temporárias.
 
 2. **Validar antes de commitar:**
-   - Garantir que os testes (`pytest`) e checagens aplicáveis ao tipo de alteração passaram antes de criar os commits.
+   - Garantir que os testes (`pipenv run pytest`) e checagens aplicáveis ao tipo de alteração passaram antes de criar os commits.
 
 3. **Dividir em commits sequenciais e atômicos:**
    - Cada commit deve representar **uma única unidade lógica** em ordem de dependência (ex.: configuração antes de código, módulos antes de integração, testes junto ou logo após o módulo, docs separadas quando independentes).

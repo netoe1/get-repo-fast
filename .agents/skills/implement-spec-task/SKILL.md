@@ -35,7 +35,7 @@ Procedimento padrão para implementar uma tarefa planejada da v1 com fidelidade 
 
 4. **Testar offline:**
    - Adicionar ou atualizar os testes offline e fixtures HTML/raw referentes aos `TC-XX` impactados.
-   - Executar `pytest` e confirmar que nenhum teste depende de acesso à internet.
+   - Executar `pipenv run pytest` e confirmar que nenhum teste depende de acesso à internet.
 
 5. **Conferir DoD, commitar em sequência e enviar:**
    - Revisar cada item da Definição de Pronto (DoD) da `TASK-XX` em [../../../.specs/05-implementation-tasks.md](../../../.specs/05-implementation-tasks.md).

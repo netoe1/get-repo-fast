@@ -31,6 +31,6 @@ Metodologia oficial do projeto: toda alteração de comportamento nasce e é val
 
 ### 4. Verify (Validar aderência e encerrar)
 - Conferir cada Critério de Aceitação (`CA-01`..`CA-09`) e a Definição de Pronto (DoD) da tarefa.
-- Executar a suíte offline `pytest` cobrindo os `TC-XX` afetados.
+- Executar a suíte offline `pipenv run pytest` cobrindo os `TC-XX` afetados.
 - Em alterações de documentação/specs, validar links relativos, fechamento de blocos de código cercados e grafia exata de `não disponível no HTML`.
 - Encerrar aplicando [../git/SKILL.md](../git/SKILL.md): commits sequenciais no padrão Conventional Commits + `git push`.

@@ -2,7 +2,7 @@
 name: python
 description: >-
   Use esta skill ao criar, refatorar, empacotar ou testar código Python no get-repo-fast,
-  incluindo pyproject.toml, cliente HTTP síncrono, parsing HTML minimalista e testes pytest.
+  incluindo pipenv (Pipfile/Pipfile.lock), pyproject.toml, cliente HTTP síncrono, parsing HTML minimalista e testes pytest.
 ---
 
 # Python (`get-repo-fast` v1)
@@ -11,9 +11,11 @@ Diretrizes práticas para implementar o projeto em Python mantendo simplicidade,
 
 ## Diretrizes de Implementação
 
-1. **Versão e Empacotamento:**
+1. **Versão, Ambiente (`pipenv`) e Empacotamento:**
    - Alvo mínimo **Python 3.11+**.
-   - Configurar empacotamento via `pyproject.toml` (padrão PEP 621) com script/entry point de CLI `get-repo-fast`.
+   - Gerenciar ambiente virtual e dependências com **`pipenv`** (`Pipfile` + `Pipfile.lock`): usar `pipenv install` para dependências de runtime, `pipenv install --dev` para desenvolvimento/testes e instalar o pacote local em modo editável via `pyproject.toml` (entry point CLI `get-repo-fast`).
+   - Executar ferramentas e testes dentro do ambiente com `pipenv run ...` (ex.: `pipenv run pytest`).
+   - Configurar metadados de empacotamento em `pyproject.toml` (padrão PEP 621).
    - Preferir biblioteca padrão sempre que suficiente (`argparse`, `pathlib`, `dataclasses`, `logging`, `tempfile`, `os.replace`).
 
 2. **HTTP Estritamente Síncrono (`CON-01`, `CON-02`, `CON-04`):**
@@ -39,6 +41,6 @@ Diretrizes práticas para implementar o projeto em Python mantendo simplicidade,
 
 ## Checklist de Verificação
 
-1. Rodar `pytest` e garantir 100% dos testes passando offline.
-2. Conferir ausência de `api.github.com`, `/graphql`, tokens e bibliotecas headless ou de concorrência HTTP no código e em `pyproject.toml`.
+1. Rodar `pipenv run pytest` e garantir 100% dos testes passando offline.
+2. Conferir ausência de `api.github.com`, `/graphql`, tokens e bibliotecas headless ou de concorrência HTTP no código, em `Pipfile` e em `pyproject.toml`.
 3. Se `ruff` estiver configurado no projeto, executar verificação de lint/formatação antes do commit.
